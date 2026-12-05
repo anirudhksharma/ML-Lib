@@ -3,7 +3,6 @@
 # Exit immediately if a command exits with a non-zero status
 set -e
 
-ENV_NAME="ml_env"
 
 echo "========================================"
 echo " Setting up Machine Learning Environment "
@@ -14,15 +13,6 @@ if ! command -v python3 &> /dev/null; then
     echo "Error: Python 3 could not be found. Please install Python 3 first."
     exit 1
 fi
-
-# 2. Create a virtual environment
-echo "-> Creating virtual environment: $ENV_NAME..."
-python3 -m venv $ENV_NAME
-
-# 3. Activate the virtual environment
-echo "-> Activating virtual environment..."
-source $ENV_NAME/bin/activate
-
 # 4. Upgrade pip to the latest version
 echo "-> Upgrading pip..."
 pip install --upgrade pip setuptools wheel
